@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/15"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 15,
+            "nome": "André Vieira Rocha",
+            "atribuicao": "funcionario"
+        }
+    }
+}

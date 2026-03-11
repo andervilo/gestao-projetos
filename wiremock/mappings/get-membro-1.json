@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/1"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 1,
+            "nome": "Carlos Alberto Silva",
+            "atribuicao": "funcionario"
+        }
+    }
+}

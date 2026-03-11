@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/14"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 14,
+            "nome": "Beatriz Cardoso Nunes",
+            "atribuicao": "gerente"
+        }
+    }
+}

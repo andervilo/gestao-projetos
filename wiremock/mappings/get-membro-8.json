@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/8"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 8,
+            "nome": "Patricia Mendes",
+            "atribuicao": "diretor"
+        }
+    }
+}

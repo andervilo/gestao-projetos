@@ -1,0 +1,18 @@
+{
+    "priority": 10,
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/[0-9]+"
+    },
+    "response": {
+        "status": 404,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "status": 404,
+            "error": "Not Found",
+            "message": "Membro não encontrado"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/13"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 13,
+            "nome": "Felipe Duarte Castro",
+            "atribuicao": "funcionario"
+        }
+    }
+}

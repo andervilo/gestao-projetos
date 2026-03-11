@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/10"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 10,
+            "nome": "Juliana Barbosa Pinto",
+            "atribuicao": "funcionario"
+        }
+    }
+}

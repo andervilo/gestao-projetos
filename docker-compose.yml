@@ -1,0 +1,30 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: gestao-projetos-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: gestao_projetos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  wiremock:
+    build:
+      context: ./wiremock
+      dockerfile: Dockerfile
+    container_name: gestao-projetos-wiremock
+    ports:
+      - "8081:8080"
+    command: [ "--verbose" ]
+
+volumes:
+  pgdata:

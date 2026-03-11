@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "POST",
+        "urlPath": "/api/membros",
+        "headers": {
+            "Content-Type": {
+                "equalTo": "application/json"
+            }
+        }
+    },
+    "response": {
+        "status": 201,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 99,
+            "nome": "Novo Membro Criado",
+            "atribuicao": "funcionario"
+        }
+    }
+}

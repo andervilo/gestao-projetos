@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/7"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 7,
+            "nome": "Lucas Ferreira Alves",
+            "atribuicao": "funcionario"
+        }
+    }
+}

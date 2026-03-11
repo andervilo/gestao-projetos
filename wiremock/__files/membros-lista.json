@@ -1,0 +1,77 @@
+[
+    {
+        "id": 1,
+        "nome": "Carlos Alberto Silva",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 2,
+        "nome": "Ana Paula Oliveira",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 3,
+        "nome": "Roberto Santos Lima",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 4,
+        "nome": "Fernanda Costa Souza",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 5,
+        "nome": "João Pedro Martins",
+        "atribuicao": "gerente"
+    },
+    {
+        "id": 6,
+        "nome": "Mariana Rodrigues",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 7,
+        "nome": "Lucas Ferreira Alves",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 8,
+        "nome": "Patricia Mendes",
+        "atribuicao": "diretor"
+    },
+    {
+        "id": 9,
+        "nome": "Thiago Nascimento",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 10,
+        "nome": "Juliana Barbosa Pinto",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 11,
+        "nome": "Ricardo Gomes Pereira",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 12,
+        "nome": "Camila Araújo Dias",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 13,
+        "nome": "Felipe Duarte Castro",
+        "atribuicao": "funcionario"
+    },
+    {
+        "id": 14,
+        "nome": "Beatriz Cardoso Nunes",
+        "atribuicao": "gerente"
+    },
+    {
+        "id": 15,
+        "nome": "André Vieira Rocha",
+        "atribuicao": "funcionario"
+    }
+]

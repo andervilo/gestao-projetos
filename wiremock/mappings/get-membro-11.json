@@ -1,0 +1,17 @@
+{
+    "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/membros/11"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "id": 11,
+            "nome": "Ricardo Gomes Pereira",
+            "atribuicao": "funcionario"
+        }
+    }
+}
