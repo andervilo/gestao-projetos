@@ -1,0 +1,373 @@
+{
+    "info": {
+        "_postman_id": "76495147-1906-4449-9df8-ccf997637f9e",
+        "name": "Gestão de Portfólio de Projetos",
+        "description": "Coleção para testes da API de Gestão de Projetos usando Spring Boot e WireMock.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Projetos",
+            "item": [
+                {
+                    "name": "Criar Projeto (Sucesso)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nome\": \"Projeto Alpha\",\n    \"dataInicio\": \"2026-01-01\",\n    \"previsaoTermino\": \"2026-06-30\",\n    \"orcamentoTotal\": 150000.00,\n    \"descricao\": \"Implementação do novo módulo\",\n    \"gerenteResponsavelId\": 5\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Criar Projeto (Falha - ID de Funcionário)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nome\": \"Projeto Beta\",\n    \"dataInicio\": \"2026-02-01\",\n    \"previsaoTermino\": \"2026-08-30\",\n    \"orcamentoTotal\": 200000.00,\n    \"descricao\": \"Não deve passar por erro de atribuição\",\n    \"gerenteResponsavelId\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Listar Projetos",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Listar Projetos com Filtro",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos?nome=Alpha",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos"
+                            ],
+                            "query": [
+                                {
+                                    "key": "nome",
+                                    "value": "Alpha"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "EM_ANALISE",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "dataInicioDe",
+                                    "value": "2026-01-01",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Buscar Projeto por ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Atualizar Projeto",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nome\": \"Projeto Alpha Atualizado\",\n    \"dataInicio\": \"2026-01-01\",\n    \"previsaoTermino\": \"2026-06-30\",\n    \"orcamentoTotal\": 180000.00,\n    \"descricao\": \"Incremento no orçamento aprovado\",\n    \"gerenteResponsavelId\": 14\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Excluir Projeto",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "2. Transições de Status",
+            "item": [
+                {
+                    "name": "Avançar Status",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1/avancar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1",
+                                "avancar"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Cancelar Projeto",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1/cancelar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1",
+                                "cancelar"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "3. Membros do Projeto",
+            "item": [
+                {
+                    "name": "Associar Membro Adicional",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"membroId\": 2\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1/membros",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1",
+                                "membros"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Listar Membros do Projeto",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1/membros",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1",
+                                "membros"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remover Membro Associado",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/projetos/1/membros/2",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "projetos",
+                                "1",
+                                "membros",
+                                "2"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "4. Relatórios",
+            "item": [
+                {
+                    "name": "Gerar Relatório de Portfólio",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/relatorios/portfolio",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "relatorios",
+                                "portfolio"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "basic",
+        "basic": [
+            {
+                "key": "password",
+                "value": "admin123",
+                "type": "string"
+            },
+            {
+                "key": "username",
+                "value": "admin",
+                "type": "string"
+            }
+        ]
+    },
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080",
+            "type": "string"
+        }
+    ]
+}
