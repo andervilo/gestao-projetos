@@ -42,22 +42,22 @@ class RelatorioServiceTest {
         @Test
         @DisplayName("deve gerar relatorio corretamente quando banco possui projetos variados")
         void deveGerarRelatorioPortfolioComProjetosVarios() {
-            // given
+            
             Projeto p1 = criarProjetoCom(StatusProjeto.EM_ANALISE, "1000", null, null);
             Projeto p2 = criarProjetoCom(StatusProjeto.EM_ANALISE, "2000", null, null);
             Projeto p3 = criarProjetoCom(StatusProjeto.CANCELADO, "3000", null, null);
             Projeto p4 = criarProjetoCom(StatusProjeto.ENCERRADO, "5000", LocalDate.of(2023, 1, 1),
-                    LocalDate.of(2023, 1, 11)); // 10 dias
+                    LocalDate.of(2023, 1, 11)); 
             Projeto p5 = criarProjetoCom(StatusProjeto.ENCERRADO, "5000", LocalDate.of(2023, 1, 1),
-                    LocalDate.of(2023, 1, 21)); // 20 dias
+                    LocalDate.of(2023, 1, 21)); 
 
             when(projetoRepository.findAll()).thenReturn(Arrays.asList(p1, p2, p3, p4, p5));
             when(projetoMembroRepository.countMembrosUnicosAlocados()).thenReturn(15L);
 
-            // when
+            
             RelatorioPortfolioDTO relatorio = relatorioService.gerarRelatorioPortfolio();
 
-            // then
+            
             assertThat(relatorio.getProjetosPorStatus()).contains(
                     entry(StatusProjeto.EM_ANALISE, 2L),
                     entry(StatusProjeto.CANCELADO, 1L),
@@ -72,7 +72,7 @@ class RelatorioServiceTest {
                     entry(StatusProjeto.INICIADO, BigDecimal.ZERO),
                     entry(StatusProjeto.PLANEJADO, BigDecimal.ZERO));
 
-            // Média de 10 e 20 = 15.0 dias
+            
             assertThat(relatorio.getMediaDuracaoEncerradosDias()).isEqualTo(15.0);
             assertThat(relatorio.getTotalMembrosUnicosAlocados()).isEqualTo(15L);
         }
@@ -80,14 +80,14 @@ class RelatorioServiceTest {
         @Test
         @DisplayName("deve gerar relatorio zerado quando banco nao possui projetos")
         void deveGerarRelatorioZeradoQuandoVazio() {
-            // given
+            
             when(projetoRepository.findAll()).thenReturn(Collections.emptyList());
             when(projetoMembroRepository.countMembrosUnicosAlocados()).thenReturn(0L);
 
-            // when
+            
             RelatorioPortfolioDTO relatorio = relatorioService.gerarRelatorioPortfolio();
 
-            // then
+            
             assertThat(relatorio.getProjetosPorStatus()).contains(
                     entry(StatusProjeto.EM_ANALISE, 0L),
                     entry(StatusProjeto.INICIADO, 0L),

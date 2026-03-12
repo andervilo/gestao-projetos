@@ -11,14 +11,14 @@ import org.mapstruct.MappingTarget;
 public interface ProjetoMapper {
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "status", ignore = true) // Set by default to EM_ANALISE
+    @Mapping(target = "status", ignore = true) 
     @Mapping(target = "dataRealTermino", ignore = true)
     @Mapping(target = "membros", ignore = true)
     Projeto toEntity(ProjetoRequestDTO dto);
 
-    @Mapping(target = "gerenteResponsavel", ignore = true) // Handled by service
-    @Mapping(target = "classificacaoRisco", ignore = true) // Handled by service
-    @Mapping(target = "membros", ignore = true) // Handled by service
+    @Mapping(target = "gerenteResponsavel", ignore = true) 
+    @Mapping(target = "classificacaoRisco", ignore = true) 
+    @Mapping(target = "membros", ignore = true) 
     ProjetoResponseDTO toResponse(Projeto projeto);
 
     @Mapping(target = "id", ignore = true)

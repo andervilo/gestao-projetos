@@ -39,7 +39,7 @@ public class ProjetoService {
         MembroDTO gerente = membroService.validarGerente(request.getGerenteResponsavelId());
 
         Projeto projeto = projetoMapper.toEntity(request);
-        // Ensure default status is set
+        
         projeto.setStatus(StatusProjeto.EM_ANALISE);
         projeto = projetoRepository.save(projeto);
 
@@ -129,7 +129,7 @@ public class ProjetoService {
         }
 
         if (projetoMembroRepository.existsByProjetoIdAndMembroId(projetoId, membroId)) {
-            // Idempotent: already added
+            
             return;
         }
 
@@ -167,7 +167,7 @@ public class ProjetoService {
         projetoRepository.save(projeto);
     }
 
-    // Helper to calculate risk and fetch manager details
+    
     private ProjetoResponseDTO processarRetorno(Projeto projeto) {
         MembroDTO gerente = membroService.buscarMembroSeguro(projeto.getGerenteResponsavelId());
         return processarRetorno(projeto, gerente);

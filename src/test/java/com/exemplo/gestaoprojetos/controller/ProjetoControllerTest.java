@@ -48,7 +48,7 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve criar um projeto com sucesso")
     void deveCriarProjeto() throws Exception {
-        // given
+        
         ProjetoRequestDTO request = new ProjetoRequestDTO();
         request.setNome("Projeto X");
         request.setGerenteResponsavelId(1L);
@@ -62,7 +62,7 @@ class ProjetoControllerTest {
 
         when(projetoService.criar(any(ProjetoRequestDTO.class))).thenReturn(response);
 
-        // when & then
+        
         mockMvc.perform(post("/api/projetos")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -77,7 +77,7 @@ class ProjetoControllerTest {
     @DisplayName("deve listar projetos paginados")
     @SuppressWarnings("unchecked")
     void deveListarProjetos() throws Exception {
-        // given
+        
         ProjetoResponseDTO p1 = new ProjetoResponseDTO();
         p1.setId(1L);
         p1.setNome("Proj 1");
@@ -86,7 +86,7 @@ class ProjetoControllerTest {
 
         when(projetoService.listar(any(Specification.class), any())).thenReturn(page);
 
-        // when & then
+        
         mockMvc.perform(get("/api/projetos?page=0&size=10&nome=Proj"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].id").value(1L))
@@ -98,14 +98,14 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve buscar projeto por id")
     void deveBuscarPorId() throws Exception {
-        // given
+        
         ProjetoResponseDTO response = new ProjetoResponseDTO();
         response.setId(2L);
         response.setNome("Find Me");
 
         when(projetoService.buscarPorId(2L)).thenReturn(response);
 
-        // when & then
+        
         mockMvc.perform(get("/api/projetos/2"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(2L))
@@ -116,7 +116,7 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve atualizar projeto com sucesso")
     void deveAtualizarProjeto() throws Exception {
-        // given
+        
         ProjetoRequestDTO request = new ProjetoRequestDTO();
         request.setNome("Novo Nome");
         request.setGerenteResponsavelId(1L);
@@ -130,7 +130,7 @@ class ProjetoControllerTest {
 
         when(projetoService.atualizar(eq(2L), any(ProjetoRequestDTO.class))).thenReturn(response);
 
-        // when & then
+        
         mockMvc.perform(put("/api/projetos/2")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -143,10 +143,10 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve excluir projeto com sucesso")
     void deveExcluirProjeto() throws Exception {
-        // given
+        
         doNothing().when(projetoService).excluir(2L);
 
-        // when & then
+        
         mockMvc.perform(delete("/api/projetos/2")
                 .with(csrf()))
                 .andExpect(status().isNoContent());
@@ -156,10 +156,10 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve avancar status do projeto com sucesso")
     void deveAvancarStatus() throws Exception {
-        // given
+        
         doNothing().when(projetoService).avancarStatus(2L);
 
-        // when & then
+        
         mockMvc.perform(patch("/api/projetos/2/avancar")
                 .with(csrf()))
                 .andExpect(status().isOk());
@@ -169,10 +169,10 @@ class ProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve cancelar projeto com sucesso")
     void deveCancelarProjeto() throws Exception {
-        // given
+        
         doNothing().when(projetoService).cancelar(2L);
 
-        // when & then
+        
         mockMvc.perform(patch("/api/projetos/2/cancelar")
                 .with(csrf()))
                 .andExpect(status().isOk());

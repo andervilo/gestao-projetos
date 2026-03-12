@@ -41,13 +41,13 @@ class MembroProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve associar um membro ao projeto com sucesso")
     void deveAssociarMembro() throws Exception {
-        // given
+        
         MembroAssociacaoDTO request = new MembroAssociacaoDTO();
         request.setMembroId(2L);
 
         doNothing().when(projetoService).associarMembro(1L, 2L);
 
-        // when & then
+        
         mockMvc.perform(post("/api/projetos/1/membros")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -59,11 +59,11 @@ class MembroProjetoControllerTest {
     @WithMockUser
     @DisplayName("nao deve associar se o id do membro nao for enviado (Validation)")
     void naoDeveAssociarSemMembroId() throws Exception {
-        // given
+        
         MembroAssociacaoDTO request = new MembroAssociacaoDTO();
-        // membroId nulo
+        
 
-        // when & then
+        
         mockMvc.perform(post("/api/projetos/1/membros")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -76,7 +76,7 @@ class MembroProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve listar membros do projeto")
     void deveListarMembros() throws Exception {
-        // given
+        
         MembroDTO membro = new MembroDTO();
         membro.setId(2L);
         membro.setNome("João");
@@ -84,7 +84,7 @@ class MembroProjetoControllerTest {
 
         when(projetoService.listarMembros(1L)).thenReturn(List.of(membro));
 
-        // when & then
+        
         mockMvc.perform(get("/api/projetos/1/membros"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.[0].id").value(2L))
@@ -96,10 +96,10 @@ class MembroProjetoControllerTest {
     @WithMockUser
     @DisplayName("deve remover membro do projeto com sucesso")
     void deveRemoverMembro() throws Exception {
-        // given
+        
         doNothing().when(projetoService).removerMembro(1L, 2L);
 
-        // when & then
+        
         mockMvc.perform(delete("/api/projetos/1/membros/2")
                 .with(csrf()))
                 .andExpect(status().isNoContent());

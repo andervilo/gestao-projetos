@@ -29,7 +29,7 @@ public class RelatorioService {
         Map<StatusProjeto, Long> contagemPorStatus = projetos.stream()
                 .collect(Collectors.groupingBy(Projeto::getStatus, Collectors.counting()));
 
-        // Preencher status faltantes com zero
+        
         for (StatusProjeto status : StatusProjeto.values()) {
             contagemPorStatus.putIfAbsent(status, 0L);
         }

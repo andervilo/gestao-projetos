@@ -33,7 +33,7 @@ class GlobalExceptionHandlerTest {
     @Test
     @DisplayName("deve retornar 422 Unprocessable Entity para MethodArgumentNotValidException")
     void deveRetornarUnprocessableEntity() {
-        // given
+        
         MethodArgumentNotValidException ex = mock(MethodArgumentNotValidException.class);
         BindingResult bindingResult = mock(BindingResult.class);
         FieldError fieldError = new FieldError("objectName", "campoId", "Erro no campo falso");
@@ -41,10 +41,10 @@ class GlobalExceptionHandlerTest {
         when(ex.getBindingResult()).thenReturn(bindingResult);
         when(bindingResult.getFieldErrors()).thenReturn(Collections.singletonList(fieldError));
 
-        // when
+        
         ResponseEntity<Object> response = exceptionHandler.handleValidationExceptions(ex, request);
 
-        // then
+        
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_ENTITY);
 
         Map<String, Object> body = (Map<String, Object>) response.getBody();
@@ -61,13 +61,13 @@ class GlobalExceptionHandlerTest {
     @Test
     @DisplayName("deve retornar 404 Not Found para excecoes de nao encontrado")
     void deveRetornarNotFound() {
-        // given
+        
         ProjetoNaoEncontradoException ex = new ProjetoNaoEncontradoException();
 
-        // when
+        
         ResponseEntity<Object> response = exceptionHandler.handleNotFoundExceptions(ex, request);
 
-        // then
+        
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         Map<String, Object> body = (Map<String, Object>) response.getBody();
         assertThat(body).isNotNull();
@@ -78,13 +78,13 @@ class GlobalExceptionHandlerTest {
     @Test
     @DisplayName("deve retornar 400 Bad Request para validacoes de regra de negocio")
     void deveRetornarBadRequest() {
-        // given
+        
         TransicaoStatusInvalidaException ex = new TransicaoStatusInvalidaException("Transição proibida");
 
-        // when
+        
         ResponseEntity<Object> response = exceptionHandler.handleBadRequestExceptions(ex, request);
 
-        // then
+        
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         Map<String, Object> body = (Map<String, Object>) response.getBody();
         assertThat(body).isNotNull();
@@ -95,13 +95,13 @@ class GlobalExceptionHandlerTest {
     @Test
     @DisplayName("deve retornar 502 Bad Gateway para indisponibilidade de API externa")
     void deveRetornarBadGateway() {
-        // given
+        
         ServicoExternoIndisponivelException ex = new ServicoExternoIndisponivelException("API Fora");
 
-        // when
+        
         ResponseEntity<Object> response = exceptionHandler.handleBadGatewayExceptions(ex, request);
 
-        // then
+        
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY);
         Map<String, Object> body = (Map<String, Object>) response.getBody();
         assertThat(body).isNotNull();
@@ -112,13 +112,13 @@ class GlobalExceptionHandlerTest {
     @Test
     @DisplayName("deve retornar 500 Internal Server Error para excecoes genericas")
     void deveRetornarInternalServerError() {
-        // given
+        
         Exception ex = new Exception("Erro fatal inesperado");
 
-        // when
+        
         ResponseEntity<Object> response = exceptionHandler.handleAllExceptions(ex, request);
 
-        // then
+        
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
         Map<String, Object> body = (Map<String, Object>) response.getBody();
         assertThat(body).isNotNull();

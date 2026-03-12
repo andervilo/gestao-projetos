@@ -50,8 +50,8 @@ public class MembroService {
         try {
             return membroApiClient.buscarMembroPorId(id);
         } catch (FeignException e) {
-            // Em caso de falha (ex: listar projetos), retornamos um DTO fallback para não
-            // quebrar a listagem toda
+            
+            
             return MembroDTO.builder()
                     .id(id)
                     .nome("Membro Desconhecido (API Indisponível)")

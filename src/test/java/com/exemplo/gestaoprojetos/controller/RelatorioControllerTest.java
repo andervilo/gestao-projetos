@@ -31,14 +31,14 @@ class RelatorioControllerTest {
     @WithMockUser
     @DisplayName("deve gerar relatorio de portfolio com sucesso")
     void deveGerarRelatorioPortfolio() throws Exception {
-        // given
+        
         RelatorioPortfolioDTO relatorio = new RelatorioPortfolioDTO();
         relatorio.setTotalMembrosUnicosAlocados(10L);
         relatorio.setMediaDuracaoEncerradosDias(45.5);
 
         when(relatorioService.gerarRelatorioPortfolio()).thenReturn(relatorio);
 
-        // when & then
+        
         mockMvc.perform(get("/api/relatorios/portfolio"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalMembrosUnicosAlocados").value(10L))

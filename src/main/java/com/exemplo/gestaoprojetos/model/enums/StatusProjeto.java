@@ -22,7 +22,7 @@ public enum StatusProjeto {
                 return SEQUENCIA[i + 1];
             }
         }
-        return null; // ENCERRADO ou CANCELADO não tem próximo
+        return null; 
     }
 
     public boolean podeSerExcluido() {
