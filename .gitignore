@@ -36,3 +36,5 @@ build/
 *.log
 build_utf8.log
 build.log
+frontend/node_modules/
+frontend/build/

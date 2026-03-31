@@ -33,7 +33,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             ProjetoNaoEncontradoException.class,
             GerenteNaoEncontradoException.class,
-            MembroNaoEncontradoException.class
+            MembroNaoEncontradoException.class,
+            PessoaNaoEncontradaException.class
     })
     public ResponseEntity<Object> handleNotFoundExceptions(RuntimeException ex, HttpServletRequest request) {
         return buildErrorResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequestURI(), null);
@@ -43,7 +44,8 @@ public class GlobalExceptionHandler {
             TransicaoStatusInvalidaException.class,
             ExclusaoNaoPermitidaException.class,
             MembroNaoElegivelException.class,
-            LimiteAlocacaoExcedidoException.class
+            LimiteAlocacaoExcedidoException.class,
+            CpfDuplicadoException.class
     })
     public ResponseEntity<Object> handleBadRequestExceptions(RuntimeException ex, HttpServletRequest request) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequestURI(), null);
